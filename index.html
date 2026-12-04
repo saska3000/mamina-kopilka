@@ -37,18 +37,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--want);outline-offset:2px}
 .wrap{max-width:560px;margin:0 auto;padding-left:16px;padding-right:16px}
-.wall{position:relative;overflow:hidden;background:linear-gradient(170deg,#ffcfbe 0%,#ffe2d6 48%,var(--bg) 100%);padding:calc(16px + env(safe-area-inset-top)) 0 26px}
-.wall::before,.wall::after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.35;pointer-events:none}
-.wall::before{width:260px;height:260px;right:-90px;top:-80px}
-.wall::after{width:180px;height:180px;left:-70px;top:120px;opacity:.25}
-.hello{position:relative;margin:4px 4px 0;font-size:18px;font-weight:600;color:#9a4a4a}
+.wall{position:relative;overflow:hidden;background:var(--bg);padding:calc(16px + env(safe-area-inset-top)) 0 26px}
+.scene{position:absolute;left:0;right:0;top:0;width:100%;height:calc(300px + env(safe-area-inset-top));pointer-events:none}
+.wall>.wrap{position:relative}
+.hello{position:relative;margin:4px 4px 0;font-size:19px;font-weight:700;color:#8f3f48;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 h1{font-size:32px;line-height:1.1;margin:0 0 14px;text-wrap:balance;font-weight:700}
 h2{font-size:23px;line-height:1.2;margin:0 0 12px;font-weight:700}
 .view{display:none}.view.on{display:block}
 .sec{padding-top:22px;padding-bottom:22px}
 #v-spend>.sec,#v-goal>.sec{padding-top:calc(22px + env(safe-area-inset-top))}
 /* листок календаря */
-.leaf{position:relative;background:#fff;color:var(--ink);border-radius:22px;box-shadow:var(--shadow2);padding:34px 22px 18px;text-align:center;transform-origin:50% 0;margin-top:16px}
+.leaf{position:relative;background:#fff;color:var(--ink);border-radius:22px;box-shadow:var(--shadow2);padding:34px 22px 18px;text-align:center;transform-origin:50% 0;margin-top:140px}
 .leaf::before{content:"";position:absolute;left:22px;right:22px;top:12px;height:10px;background:radial-gradient(circle at 5px 5px,#f4d3c8 4px,transparent 4.5px) 0 0/28px 10px repeat-x}
 .leaf .wd{font-size:17px;color:var(--mute)}
 .leaf .num{font:600 clamp(96px,30vw,128px)/.95 Oswald,"Arial Narrow",sans-serif;color:var(--rasp);letter-spacing:-.02em}
@@ -172,7 +171,40 @@ details ol{padding-left:22px;margin-top:0}
 
 <!-- СЕГОДНЯ -->
 <section class="view" id="v-today">
-  <div class="wall"><div class="wrap">
+  <div class="wall"><svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9c6"/><stop offset=".75" stop-color="#ffeed6"/><stop offset="1" stop-color="#fff4dd"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9d3c3"/><stop offset="1" stop-color="#f3b0ad"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".5" stop-color="#ffe2a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sunF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ffab5c"/></linearGradient>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7f3" stop-opacity="0"/><stop offset="1" stop-color="#fff7f3"/></linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe3a6" stop-opacity=".25"/></linearGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#sky)"/>
+      <g transform="translate(0 -42)">
+      <circle cx="300" cy="172" r="110" fill="url(#glow)"/>
+      <circle cx="300" cy="172" r="40" fill="url(#sunF)"/>
+      <path d="M0 172 C 40 160, 80 158, 120 166 C 150 172, 170 168, 190 172Z" fill="#f2b9a8" opacity=".7"/>
+      <path d="M340 172 C 360 164, 385 162, 400 166 L400 172Z" fill="#f2b9a8" opacity=".7"/>
+      <rect y="172" width="400" height="170" fill="url(#sea)"/>
+      <path d="M268 172 L332 172 L420 342 L180 342Z" fill="url(#road)"/>
+      <g stroke="#fff6dc" stroke-linecap="round" stroke-width="2.5" opacity=".9">
+        <path d="M282 180h36"/><path d="M276 190h22M306 190h24"/><path d="M270 202h50"/><path d="M262 216h30M302 216h40"/><path d="M256 232h64"/>
+      </g>
+      <g stroke="#fff" stroke-linecap="round" stroke-width="2" opacity=".45"><path d="M40 190h26M90 200h18M150 186h22M30 214h20"/></g>
+      <g transform="translate(78 186)">
+        <ellipse cx="0" cy="6" rx="34" ry="7" fill="#8fcfa9"/><ellipse cx="-30" cy="10" rx="18" ry="5" fill="#a9ddbd"/>
+        <path d="M0 4 C -16 -6, -26 -14, -30 -24 C -16 -22, -6 -12, 0 4Z" fill="#f7a4b4"/>
+        <path d="M0 4 C 16 -6, 26 -14, 30 -24 C 16 -22, 6 -12, 0 4Z" fill="#f7a4b4"/>
+        <path d="M0 4 C -12 -10, -14 -24, -9 -34 C 0 -26, 2 -12, 0 4Z" fill="#f48aa0"/>
+        <path d="M0 4 C 12 -10, 14 -24, 9 -34 C 0 -26, -2 -12, 0 4Z" fill="#f48aa0"/>
+        <path d="M0 4 C -6 -12, -5 -28, 0 -38 C 5 -28, 6 -12, 0 4Z" fill="#ffc1cd"/>
+      </g>
+      <g fill="none" stroke="#b9776f" stroke-width="1.6" stroke-linecap="round" opacity=".6"><path d="M170 70q5-5 10 0q5-5 10 0"/><path d="M200 92q4-4 8 0q4-4 8 0"/></g>
+    </g>
+    <rect y="200" width="400" height="100" fill="url(#fade)"/>
+    </svg>
+    <div class="wrap">
     <p class="hello" id="hello"></p>
     <div class="leaf" id="leaf">
       <div class="wd" id="lWd"></div>
@@ -193,16 +225,6 @@ details ol{padding-left:22px;margin-top:0}
       <div class="row" style="margin-top:10px">
         <button class="btn ghost small" type="button" data-act="add">Добавить трату вручную</button>
       </div>
-      <details>
-        <summary>Как сделать скриншоты в банке</summary>
-        <ol>
-          <li>Открой приложение банка и найди раздел «История» (там список всех покупок).</li>
-          <li>Сделай снимок экрана. На iPhone: боковая кнопка + громкость вверх. На Android: кнопка питания + громкость вниз.</li>
-          <li>Пролистай ниже и сделай ещё снимки — можно сразу за весь месяц.</li>
-          <li>Нажми «Загрузить скриншоты» и выбери их все сразу.</li>
-        </ol>
-        <p class="note">Всё распознаётся прямо в этом телефоне и никуда не отправляется.</p>
-      </details>
     </div>
   </div>
 </section>
