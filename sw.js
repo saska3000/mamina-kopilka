@@ -1,5 +1,5 @@
 /* Офлайн-режим: страница и её файлы сохраняются в телефоне после первого открытия. */
-const CACHE = 'kopilka-v2';
+const CACHE = 'kopilka-v3';
 const CORE = ['./', 'index.html', 'parse.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 const CDN = /(^|\.)cdn\.jsdelivr\.net$|^fonts\.googleapis\.com$|^fonts\.gstatic\.com$/;
 
